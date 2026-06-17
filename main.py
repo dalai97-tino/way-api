@@ -15,8 +15,8 @@ from database import (
 from db_users import init_users_table, get_or_create_user, update_user_role
 from llm import route_and_respond, generate_answer
 from rag import search_docs
-from auth import create_token, decode_token, SESSION_SECRET, FRONTEND_URL
-from facebook import handle_fb_message, FB_VERIFY_TOKEN
+from auth import create_token, decode_token, SESSION_SECRET, FRONTEND_URL, FB_VERIFY_TOKEN
+from facebook import handle_fb_message
 
 app = FastAPI(title="Delivery AI Assistant")
 app.add_middleware(SessionMiddleware, secret_key=SESSION_SECRET,

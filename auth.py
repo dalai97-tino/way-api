@@ -13,6 +13,9 @@ SESSION_SECRET       = os.getenv("SESSION_SECRET",       "capstone-session-2024"
 FRONTEND_URL         = os.getenv("FRONTEND_URL",         "http://localhost:8501")
 ALGORITHM            = "HS256"
 
+FB_PAGE_ACCESS_TOKEN = os.getenv("FB_PAGE_ACCESS_TOKEN", "")
+FB_VERIFY_TOKEN      = os.getenv("FB_VERIFY_TOKEN",      "delivery_ai_verify")
+
 
 def create_token(user_id: str, email: str, name: str, role: str = None) -> str:
     payload = {

@@ -1,7 +1,7 @@
-import os
 import time
 import traceback
 import httpx
+from auth import FB_PAGE_ACCESS_TOKEN, FB_VERIFY_TOKEN
 from database import (
     get_schema, run_query,
     get_session_by_user, create_session,
@@ -10,9 +10,7 @@ from database import (
 from llm import route_and_respond, generate_answer
 from rag import search_docs
 
-FB_PAGE_ACCESS_TOKEN = os.getenv("FB_PAGE_ACCESS_TOKEN", "")
-FB_VERIFY_TOKEN      = os.getenv("FB_VERIFY_TOKEN", "delivery_ai_verify")
-GRAPH_URL            = "https://graph.facebook.com/v21.0/me/messages"
+GRAPH_URL = "https://graph.facebook.com/v21.0/me/messages"
 
 
 async def send_fb_message(recipient_id: str, text: str):
