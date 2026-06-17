@@ -1,7 +1,7 @@
 import os
 import time
 import traceback
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, RedirectResponse
 from starlette.middleware.sessions import SessionMiddleware
@@ -251,7 +251,7 @@ async def fb_verify(request: Request):
 
 
 @app.post("/webhook/facebook")
-async def fb_webhook(request: Request, background_tasks: BackgroundTasks):
+async def fb_webhook(request: Request):
     """Facebook Messenger мессеж хүлээн авах"""
     body = await request.json()
     if body.get("object") == "page":
@@ -265,5 +265,5 @@ async def fb_webhook(request: Request, background_tasks: BackgroundTasks):
                 text      = event["message"].get("text", "").strip()
                 if text:
                     print(f"[FB] 📩 Шинэ мессеж: sender={sender_id}  text={text[:60]}")
-                    background_tasks.add_task(handle_fb_message, sender_id, text)
+                    await handle_fb_message(sender_id, text)
     return {"status": "ok"}
